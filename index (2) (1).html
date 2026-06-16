@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TR Vision — Sistemas Empresariais</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Montserrat',sans-serif}
+
+/* ─── SLIDES CONTAINER ─────────────────────────────────────── */
+.slides{width:100%;height:100vh;position:relative}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.9s ease;
+  overflow:hidden;
+}
+.slide.active{opacity:1;pointer-events:all}
+
+/* ─── BARRA DE PROGRESSO ────────────────────────────────────── */
+.progress-bar{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:3px;
+  z-index:999;
+  background:rgba(255,255,255,0.1);
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,#22c55e,#86efac);
+  width:0%;
+  transition:width 0.2s linear;
+}
+
+/* ─── NAV DOTS ──────────────────────────────────────────────── */
+.nav-dots{
+  position:fixed;
+  right:28px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  z-index:998;
+}
+.dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  cursor:pointer;
+  transition:all 0.3s;
+  border:none;
+  padding:0;
+}
+.dot.active{
+  background:#22c55e;
+  transform:scale(1.4);
+}
+
+/* ─── LOGO FIXO ─────────────────────────────────────────────── */
+.top-bar{
+  position:fixed;
+  top:0;left:0;right:0;
+  padding:22px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:997;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo-icon{
+  width:36px;height:36px;
+  background:#0a0a0a;
+  border-radius:9px;
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;
+  letter-spacing:2px;
+  color:#fff;
+}
+.top-cta{
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#000;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:10px 22px;
+  border-radius:8px;
+  text-decoration:none;
+  transition:opacity 0.2s,transform 0.2s;
+}
+.top-cta:hover{opacity:0.85;transform:translateY(-1px)}
+
+/* ─── SETA PRÓXIMO ──────────────────────────────────────────── */
+.arrow-next{
+  position:fixed;
+  bottom:36px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  z-index:998;
+  background:none;
+  border:none;
+  color:rgba(255,255,255,0.4);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:color 0.2s;
+  animation:floatArrow 2.5s ease-in-out infinite;
+}
+.arrow-next:hover{color:rgba(255,255,255,0.8)}
+.arrow-next svg{width:20px;height:20px}
+
+@keyframes floatArrow{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(6px)}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SLIDE 1 — TR VISION (HERO)
+══════════════════════════════════════════════════════════════ */
+#s1{background:#050505}
+
+#s1 .bg-glow{
+  position:absolute;
+  width:800px;height:800px;
+  background:radial-gradient(circle,rgba(34,197,94,0.08) 0%,transparent 65%);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+#s1 .grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+
+#s1 .hero-content{
+  position:relative;
+  text-align:center;
+  padding:0 24px;
+}
+#s1 .hero-tag{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#22c55e;
+  margin-bottom:28px;
+  opacity:0;
+  animation:fadeUp 0.8s 0.3s forwards;
+}
+#s1 h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(60px,10vw,130px);
+  letter-spacing:4px;
+  color:#fff;
+  line-height:0.95;
+  margin-bottom:28px;
+  opacity:0;
+  animation:fadeUp 0.8s 0.5s forwards;
+}
+#s1 h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,#22c55e,#86efac);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+#s1 .hero-sub{
+  font-size:clamp(14px,1.5vw,18px);
+  font-weight:300;
+  color:rgba(255,255,255,0.45);
+  max-width:520px;
+  margin:0 auto 48px;
+  line-height:1.8;
+  opacity:0;
+  animation:fadeUp 0.8s 0.7s forwards;
+}
+#s1 .hero-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  opacity:0;
+  animation:fadeUp 0.8s 0.9s forwards;
+}
+#s1 .pill{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.6);
+  font-size:12px;
+  font-weight:500;
+  padding:8px 18px;
+  border-radius:100px;
+  letter-spacing:0.5px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SLIDE 2 — NEXUS CRVA
+══════════════════════════════════════════════════════════════ */
+#s2{
+  background:linear-gradient(160deg,#0d0d0d 0%,#0a1a0d 60%,#050505 100%);
+}
+#s2 .s-accent{color:#ef4444}
+#s2 .s-border{border-color:rgba(239,68,68,0.3)}
+#s2 .tag-color{background:rgba(239,68,68,0.12);color:#f87171;border:1px solid rgba(239,68,68,0.25)}
+
+/* ══════════════════════════════════════════════════════════════
+   SLIDE 3 — DESPACHANTE
+══════════════════════════════════════════════════════════════ */
+#s3{
+  background:linear-gradient(160deg,#0d0d0d 0%,#0a0f1a 60%,#050505 100%);
+}
+#s3 .s-accent{color:#3b82f6}
+#s3 .s-border{border-color:rgba(59,130,246,0.3)}
+#s3 .tag-color{background:rgba(59,130,246,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.25)}
+
+/* ══════════════════════════════════════════════════════════════
+   SLIDE 4 — TIMETASK
+══════════════════════════════════════════════════════════════ */
+#s4{
+  background:linear-gradient(160deg,#0d0d0d 0%,#130a1a 60%,#050505 100%);
+}
+#s4 .s-accent{color:#a855f7}
+#s4 .s-border{border-color:rgba(168,85,247,0.3)}
+#s4 .tag-color{background:rgba(168,85,247,0.12);color:#c084fc;border:1px solid rgba(168,85,247,0.25)}
+
+/* ══════════════════════════════════════════════════════════════
+   SLIDE 5 — CLÍNICA
+══════════════════════════════════════════════════════════════ */
+#s5{
+  background:linear-gradient(160deg,#0d0d0d 0%,#0a1a16 60%,#050505 100%);
+}
+#s5 .s-accent{color:#22c55e}
+#s5 .s-border{border-color:rgba(34,197,94,0.3)}
+#s5 .tag-color{background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.25)}
+
+/* ── LAYOUT SISTEMA SLIDE ─────────────────────────────────── */
+.sys-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  width:100%;
+  max-width:1200px;
+  height:100vh;
+  padding-top:80px;
+}
+.sys-left{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:60px 56px 60px 60px;
+  border-right:1px solid rgba(255,255,255,0.06);
+}
+.sys-right{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:60px 60px 60px 56px;
+}
+.sys-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:6px 14px;
+  border-radius:100px;
+  margin-bottom:24px;
+  width:fit-content;
+}
+.sys-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,6vw,80px);
+  letter-spacing:2px;
+  color:#fff;
+  line-height:0.95;
+  margin-bottom:20px;
+}
+.sys-desc{
+  font-size:clamp(14px,1.2vw,16px);
+  font-weight:300;
+  color:rgba(255,255,255,0.45);
+  line-height:1.8;
+  margin-bottom:36px;
+  max-width:460px;
+}
+.sys-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:12px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  width:fit-content;
+  transition:opacity 0.2s,transform 0.2s;
+}
+.sys-cta:hover{opacity:0.8;transform:translateY(-2px)}
+
+.features-title{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.25);
+  margin-bottom:20px;
+}
+.features-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  list-style:none;
+}
+.features-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:13px;
+  font-weight:400;
+  color:rgba(255,255,255,0.55);
+  line-height:1.5;
+}
+.features-list li .ck{
+  font-size:14px;
+  flex-shrink:0;
+  margin-top:1px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SLIDE 6 — INFRAESTRUTURA
+══════════════════════════════════════════════════════════════ */
+#s6{background:#050505}
+#s6 .bg-glow2{
+  position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(34,197,94,0.06) 0%,transparent 65%);
+  bottom:-100px;right:-100px;
+  pointer-events:none;
+}
+.infra-center{
+  text-align:center;
+  max-width:900px;
+  padding:0 24px;
+  position:relative;
+}
+.infra-tag{
+  display:inline-block;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#22c55e;
+  margin-bottom:20px;
+}
+.infra-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(44px,7vw,90px);
+  letter-spacing:3px;
+  color:#fff;
+  line-height:0.95;
+  margin-bottom:48px;
+}
+.infra-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:48px;
+}
+.infra-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px;
+  padding:28px 22px;
+  text-align:left;
+  transition:border-color 0.2s,background 0.2s;
+}
+.infra-card:hover{
+  border-color:rgba(34,197,94,0.2);
+  background:rgba(34,197,94,0.03);
+}
+.infra-card-icon{font-size:26px;margin-bottom:14px}
+.infra-card-title{
+  font-size:14px;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:8px;
+}
+.infra-card-desc{
+  font-size:12px;
+  font-weight:300;
+  color:rgba(255,255,255,0.35);
+  line-height:1.7;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SLIDE 7 — CONTATO
+══════════════════════════════════════════════════════════════ */
+#s7{
+  background:linear-gradient(160deg,#050505 0%,#0a1a0d 100%);
+}
+#s7 .bg-glow3{
+  position:absolute;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(34,197,94,0.1) 0%,transparent 65%);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.contato-center{
+  text-align:center;
+  max-width:700px;
+  padding:0 24px;
+  position:relative;
+}
+.contato-tag{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#22c55e;
+  margin-bottom:20px;
+}
+.contato-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,8vw,100px);
+  letter-spacing:3px;
+  color:#fff;
+  line-height:0.95;
+  margin-bottom:16px;
+}
+.contato-sub{
+  font-size:clamp(14px,1.3vw,17px);
+  font-weight:300;
+  color:rgba(255,255,255,0.4);
+  line-height:1.8;
+  margin-bottom:48px;
+}
+.contato-buttons{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:56px;
+}
+.btn-wa{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#000;
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:0.5px;
+  padding:16px 36px;
+  border-radius:10px;
+  text-decoration:none;
+  transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 0 30px rgba(34,197,94,0.25);
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(34,197,94,0.4)}
+.btn-ig{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:transparent;
+  color:#fff;
+  font-weight:600;
+  font-size:14px;
+  padding:16px 36px;
+  border-radius:10px;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,0.15);
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-ig:hover{border-color:rgba(255,255,255,0.4);color:#fff}
+.contato-divider{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.2);
+  margin-bottom:32px;
+}
+.custom-box{
+  background:rgba(34,197,94,0.05);
+  border:1px solid rgba(34,197,94,0.15);
+  border-radius:14px;
+  padding:24px 32px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  text-align:left;
+}
+.custom-box-icon{font-size:28px;flex-shrink:0}
+.custom-box-text{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7}
+.custom-box-text strong{color:rgba(255,255,255,0.85);display:block;margin-bottom:4px;font-size:14px}
+
+/* ─── ANIMAÇÕES ─────────────────────────────────────────────── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.slide.active .sys-left,
+.slide.active .sys-right,
+.slide.active .infra-center,
+.slide.active .contato-center{
+  animation:fadeUp 0.7s ease forwards;
+}
+.slide.active .sys-right{animation-delay:0.15s;opacity:0}
+.slide.active .sys-left{opacity:0}
+.slide.active .infra-center{opacity:0}
+.slide.active .contato-center{opacity:0}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media(max-width:768px){
+  .sys-wrap{
+    grid-template-columns:1fr;
+    height:auto;
+    min-height:100vh;
+    overflow-y:auto;
+    padding:100px 0 80px;
+  }
+  .sys-left{padding:32px 28px 20px;border-right:none;border-bottom:1px solid rgba(255,255,255,0.06)}
+  .sys-right{padding:20px 28px 32px}
+  .infra-cards{grid-template-columns:1fr}
+  .top-bar{padding:16px 20px}
+  .nav-dots{display:none}
+  #s1 h1{font-size:clamp(50px,14vw,80px)}
+  body{overflow:hidden}
+  .slide{overflow-y:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M3 17L9 11L13 15L21 7" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17 7H21V11" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="logo-name">TR Vision</span>
+  </div>
+  <a href="#" class="top-cta" id="topCta" onclick="goToSlide(6)">Fale Conosco</a>
+</div>
+
+<!-- NAV DOTS -->
+<div class="nav-dots">
+  <button class="dot active" onclick="goToSlide(0)" title="Início"></button>
+  <button class="dot" onclick="goToSlide(1)" title="Nexus CRVA"></button>
+  <button class="dot" onclick="goToSlide(2)" title="Despachante"></button>
+  <button class="dot" onclick="goToSlide(3)" title="TimeTask"></button>
+  <button class="dot" onclick="goToSlide(4)" title="Clínica"></button>
+  <button class="dot" onclick="goToSlide(5)" title="Infraestrutura"></button>
+  <button class="dot" onclick="goToSlide(6)" title="Contato"></button>
+</div>
+
+<!-- ARROW -->
+<button class="arrow-next" id="arrowNext" onclick="nextSlide()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14M5 12l7 7 7-7"/>
+  </svg>
+</button>
+
+<!-- ══ SLIDES ══════════════════════════════════════════════════ -->
+
+<!-- S1: HERO -->
+<div class="slide active" id="s1">
+  <div class="bg-glow"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Tecnologia que move empresas</div>
+    <h1>TR<br/><em>Vision</em></h1>
+    <p class="hero-sub">Visão e solução em sistemas empresariais.<br/>Desenvolvemos o sistema certo para o seu negócio.</p>
+    <div class="hero-pills">
+      <span class="pill">🚗 Nexus CRVA</span>
+      <span class="pill">📋 Despachante</span>
+      <span class="pill">⏱️ TimeTask</span>
+      <span class="pill">🏥 Clínica</span>
+    </div>
+  </div>
+</div>
+
+<!-- S2: NEXUS CRVA -->
+<div class="slide" id="s2">
+  <div class="sys-wrap">
+    <div class="sys-left">
+      <div class="sys-tag tag-color">🚗 CRVA</div>
+      <div class="sys-name">NEXUS<br/>CRVA</div>
+      <p class="sys-desc">Sistema completo para Centros de Registro de Veículos Automotores. Controle financeiro, requerimentos automáticos e integração fiscal — tudo em um só lugar.</p>
+      <a href="#" onclick="goToSlide(6);return false" class="sys-cta" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3)">
+        Solicitar demonstração →
+      </a>
+    </div>
+    <div class="sys-right">
+      <div class="features-title">Funcionalidades</div>
+      <ul class="features-list">
+        <li><span class="ck s-accent">✦</span>Controle financeiro completo de caixa</li>
+        <li><span class="ck s-accent">✦</span>Cadastro e gestão de clientes</li>
+        <li><span class="ck s-accent">✦</span>Preenchimento automático de requerimentos DETRAN</li>
+        <li><span class="ck s-accent">✦</span>Relatório diário de caixa</li>
+        <li><span class="ck s-accent">✦</span>Relatório mensal por serviço</li>
+        <li><span class="ck s-accent">✦</span>Relatório por cliente para cobrança</li>
+        <li><span class="ck s-accent">✦</span>API Fiscal — emissão automática de NF-e com a prefeitura</li>
+        <li><span class="ck s-accent">✦</span>Hierarquia de acesso por perfil de usuário</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- S3: DESPACHANTE -->
+<div class="slide" id="s3">
+  <div class="sys-wrap">
+    <div class="sys-left">
+      <div class="sys-tag tag-color">📋 Despachante</div>
+      <div class="sys-name">TRVISION<br/>DESPACHANTE</div>
+      <p class="sys-desc">Gestão moderna para escritórios de despachantes documentalistas. Digitalize seu atendimento, organize documentos dos clientes e acabe com as pilhas de papel.</p>
+      <a href="#" onclick="goToSlide(6);return false" class="sys-cta" style="background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.3)">
+        Solicitar demonstração →
+      </a>
+    </div>
+    <div class="sys-right">
+      <div class="features-title">Funcionalidades</div>
+      <ul class="features-list">
+        <li><span class="ck s-accent">✦</span>Ordem de Serviço com separação de taxas e honorários</li>
+        <li><span class="ck s-accent">✦</span>Detalhamento de repasses — DETRAN, IPVA, multas</li>
+        <li><span class="ck s-accent">✦</span>Relatórios financeiros diários e mensais</li>
+        <li><span class="ck s-accent">✦</span>Cadastro de clientes com upload de documentos</li>
+        <li><span class="ck s-accent">✦</span>Armazenamento de RG, CNH e CRLV-e</li>
+        <li><span class="ck s-accent">✦</span>Busca por nome → download imediato na hora do atendimento</li>
+        <li><span class="ck s-accent">✦</span>Fim das impressões e gavetas desorganizadas</li>
+        <li><span class="ck s-accent">✦</span>Hierarquia de acesso por perfil de usuário</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- S4: TIMETASK -->
+<div class="slide" id="s4">
+  <div class="sys-wrap">
+    <div class="sys-left">
+      <div class="sys-tag tag-color">⏱️ Atendimento</div>
+      <div class="sys-name">TIME<br/>TASK</div>
+      <p class="sys-desc">Sistema moderno de filas e senhas para comércios e empresas. Três módulos integrados que profissionalizam o ambiente e agilizam o atendimento.</p>
+      <a href="#" onclick="goToSlide(6);return false" class="sys-cta" style="background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.3)">
+        Solicitar demonstração →
+      </a>
+    </div>
+    <div class="sys-right">
+      <div class="features-title">3 módulos integrados</div>
+      <ul class="features-list">
+        <li><span class="ck s-accent">✦</span>Painel de chamada para TV — exibe a senha em tempo real</li>
+        <li><span class="ck s-accent">✦</span>Painel do operador para chamar fichas por categoria</li>
+        <li><span class="ck s-accent">✦</span>PDV Touchscreen para retirada de senhas pelo cliente</li>
+        <li><span class="ck s-accent">✦</span>Categorias de senha 100% personalizáveis para seu negócio</li>
+        <li><span class="ck s-accent">✦</span>Configurável por guichê, nome e foto do atendente</li>
+        <li><span class="ck s-accent">✦</span>Histórico de fichas chamadas em tempo real</li>
+        <li><span class="ck s-accent">✦</span>Ambiente moderno e profissional para o estabelecimento</li>
+        <li><span class="ck s-accent">✦</span>Hierarquia de acesso por perfil de usuário</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- S5: CLÍNICA -->
+<div class="slide" id="s5">
+  <div class="sys-wrap">
+    <div class="sys-left">
+      <div class="sys-tag tag-color">🏥 Saúde</div>
+      <div class="sys-name">TRVISION<br/>CLÍNICA</div>
+      <p class="sys-desc">Gestão completa para clínicas médicas. Da agenda da secretária ao prontuário do médico — tudo em um único sistema seguro, organizado e intuitivo.</p>
+      <a href="#" onclick="goToSlide(6);return false" class="sys-cta" style="background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid rgba(34,197,94,0.3)">
+        Solicitar demonstração →
+      </a>
+    </div>
+    <div class="sys-right">
+      <div class="features-title">Funcionalidades</div>
+      <ul class="features-list">
+        <li><span class="ck s-accent">✦</span>Agendamento de consultas pela secretária</li>
+        <li><span class="ck s-accent">✦</span>Cadastro completo de pacientes</li>
+        <li><span class="ck s-accent">✦</span>Prontuário digital pelo médico</li>
+        <li><span class="ck s-accent">✦</span>Registro e acompanhamento de exames</li>
+        <li><span class="ck s-accent">✦</span>Histórico de evolução do paciente</li>
+        <li><span class="ck s-accent">✦</span>Anotações clínicas por consulta</li>
+        <li><span class="ck s-accent">✦</span>Controle de acesso: secretária, médico e gestor</li>
+        <li><span class="ck s-accent">✦</span>Backup automático dos dados dos pacientes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- S6: INFRAESTRUTURA -->
+<div class="slide" id="s6">
+  <div class="bg-glow2"></div>
+  <div class="infra-center">
+    <div class="infra-tag">Segurança & Confiabilidade</div>
+    <div class="infra-title">INFRAESTRUTURA<br/>ROBUSTA</div>
+    <div class="infra-cards">
+      <div class="infra-card">
+        <div class="infra-card-icon">🛡️</div>
+        <div class="infra-card-title">Servidor SSH Certificado</div>
+        <div class="infra-card-desc">Ambiente próprio com certificado de segurança SSH. Acesso restrito, monitorado e gerenciado pela equipe TR Vision.</div>
+      </div>
+      <div class="infra-card">
+        <div class="infra-card-icon">☁️</div>
+        <div class="infra-card-title">Backup Automático na Nuvem</div>
+        <div class="infra-card-desc">Backup diário automático para todos os clientes. Seus dados protegidos sem nenhuma ação manual necessária.</div>
+      </div>
+      <div class="infra-card">
+        <div class="infra-card-icon">🏠</div>
+        <div class="infra-card-title">Opção Self-Hosted</div>
+        <div class="infra-card-desc">Prefere hospedar no seu próprio servidor? Realizamos a instalação e configuração completa no seu ambiente.</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.3);font-weight:300">Todos os sistemas incluem controle de hierarquia, permissões por perfil e backup em nuvem como padrão.</div>
+  </div>
+</div>
+
+<!-- S7: CONTATO -->
+<div class="slide" id="s7">
+  <div class="bg-glow3"></div>
+  <div class="contato-center">
+    <div class="contato-tag">Vamos conversar</div>
+    <div class="contato-title">FALE COM<br/>A GENTE</div>
+    <p class="contato-sub">Entre em contato para conhecer nossos sistemas, solicitar uma demonstração ou discutir um orçamento personalizado.</p>
+    <div class="contato-buttons">
+      <a href="https://wa.me/5553999457427" target="_blank" class="btn-wa">
+        💬 WhatsApp — (53) 99945-7427
+      </a>
+      <a href="https://instagram.com/trvisioncgu" target="_blank" class="btn-ig">
+        📸 @trvisioncgu
+      </a>
+    </div>
+    <div class="contato-divider">— ou —</div>
+    <div class="custom-box">
+      <div class="custom-box-icon">💡</div>
+      <div class="custom-box-text">
+        <strong>Tem uma ideia de sistema?</strong>
+        Se você precisa de uma solução que ainda não existe no mercado, podemos desenvolver do zero para suprir a necessidade específica do seu negócio. Entre em contato e vamos conversar.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCRIPT ══════════════════════════════════════════════════ -->
+<script>
+const TOTAL = 7;
+const DURATION = 10000; // 10s por slide
+let current = 0;
+let timer = null;
+let progress = 0;
+let progressTimer = null;
+
+const slides = document.querySelectorAll('.slide');
+const dots   = document.querySelectorAll('.dot');
+const fill   = document.getElementById('progressFill');
+const arrow  = document.getElementById('arrowNext');
+
+function goToSlide(idx){
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = idx;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  // Esconde seta no último slide
+  arrow.style.opacity = current === TOTAL-1 ? '0' : '1';
+  arrow.style.pointerEvents = current === TOTAL-1 ? 'none' : 'all';
+  resetTimer();
+}
+
+function nextSlide(){
+  goToSlide((current + 1) % TOTAL);
+}
+
+function resetTimer(){
+  clearInterval(timer);
+  clearInterval(progressTimer);
+  progress = 0;
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+
+  const step = 100 / (DURATION / 50);
+  progressTimer = setInterval(()=>{
+    progress += step;
+    fill.style.transition = 'width 0.05s linear';
+    fill.style.width = Math.min(progress,100) + '%';
+    if(progress >= 100){
+      clearInterval(progressTimer);
+    }
+  }, 50);
+
+  timer = setTimeout(()=>{
+    nextSlide();
+  }, DURATION);
+}
+
+// Teclado
+document.addEventListener('keydown', e=>{
+  if(e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+  if(e.key === 'ArrowUp'   || e.key === 'ArrowLeft') goToSlide((current - 1 + TOTAL) % TOTAL);
+});
+
+// Touch/swipe
+let startY = 0;
+document.addEventListener('touchstart', e=> startY = e.touches[0].clientY, {passive:true});
+document.addEventListener('touchend', e=>{
+  const dy = startY - e.changedTouches[0].clientY;
+  if(Math.abs(dy) > 40){
+    dy > 0 ? nextSlide() : goToSlide((current - 1 + TOTAL) % TOTAL);
+  }
+},{passive:true});
+
+// Inicia
+resetTimer();
+</script>
+</body>
+</html>
